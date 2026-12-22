@@ -19,7 +19,7 @@
 :root{
  color-scheme:only dark;
  --page:#101113;--cover:#101d30;--viewer:#08090b;--placeholder:#1b1c1f;
- --text:#dfddd8;--heading:#f6f1e8;--gold:#edc892;--line:#3b3b3c;
+ --text:#dfddd8;--heading:#f6f1e8;--gold:#edc892;--line:#626569;--muted:#bdbcb9;
  --sans:system-ui,sans-serif;
  color:var(--text);background:var(--page);font-family:Georgia,'Times New Roman',serif
 }
@@ -28,15 +28,27 @@ h1,h2,h3,footer summary{color:var(--heading)}
 body,h1,h2,h3,p,figure{margin:0}
 a,button{color:inherit;text-underline-offset:4px}
 button{border:0;padding:0;background:transparent;font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.strip :focus-visible,.viewer-copy summary:focus-visible{outline-offset:-3px}
+/* Two contrasting rings stay visible against both bright and dark photos. */
+.shot:focus-visible{position:relative}
+.shot:focus-visible,.frame:focus-visible{outline-offset:-3px}
+.shot:focus-visible::after,dialog:has(.frame:focus-visible)::after{
+ content:"";pointer-events:none;z-index:1;
+ box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #000
+}
+.shot:focus-visible::after{position:absolute;inset:0}
+dialog:has(.frame:focus-visible)::after{grid-area:2/1;min-height:0}
+dialog .frame{grid-area:2/1}
 figure img:not([src]){background:var(--placeholder);color:transparent}img{display:block;width:100%;height:auto}
 .cover{background:var(--cover);color:var(--heading);display:flex;justify-content:center}
 .book{width:min(100%,145svh,1480px);display:grid;grid-template-columns:1fr 47%;align-items:center}
 .plate{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;align-self:stretch;text-align:center;padding:60px 10px;container-type:inline-size}
 .lang{font:500 14px var(--sans);display:flex;align-items:center;gap:12px;justify-content:center}
-.lang button{padding:10px 3px;opacity:.8}
-.lang [aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:6px;opacity:1}
-.lang i{background:currentColor;opacity:.38;width:1px;height:14px}
+.lang button{padding:10px 3px;color:var(--muted)}
+.lang button:hover,.lang button:focus-visible{color:var(--heading)}
+.lang [aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+.lang i{background:#77797c;width:1px;height:14px}
 .plate .lang{position:absolute;top:3.5%}
 .mark{width:clamp(70px,17cqw,135px);color:var(--gold);margin-bottom:4cqw}
 h1{font-weight:400;font-size:21cqw;line-height:.98;letter-spacing:-.055em}
